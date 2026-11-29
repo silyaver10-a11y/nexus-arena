@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090711">
+  <title>NEXUS ARENA</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">N</div>
+      <div class="brand-copy"><b>NEXUS <span>ARENA</span></b><small>GAME COMMUNITY</small></div>
+      <div class="online"><i></i> ONLINE</div>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="hero">
+          <div class="hero-glow"></div>
+          <div class="eyebrow">ТВОЯ ИГРОВАЯ ЗОНА</div>
+          <h1>Играй умнее.<br><span>Становись сильнее.</span></h1>
+          <p>Твой профиль, игровые возможности и бонусы — в одном месте.</p>
+          <div class="hero-bottom">
+            <div><small>ТВОЙ БАЛАНС</small><strong id="hero-balance">500 <em>◈</em></strong></div>
+            <button class="primary-btn" data-go="catalog">Открыть каталог <b>↗</b></button>
+          </div>
+        </div>
+
+        <div class="section-head"><div><small>АККАУНТ</small><h2>Панель игрока</h2></div><span class="live-pill">● ACTIVE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">◈</span><small>Баланс</small><b id="stat-balance">500</b><em>игровых монет</em></article>
+          <article class="stat-card"><span class="stat-icon">♧</span><small>Приглашено</small><b id="stat-referrals">0</b><em>друзей</em></article>
+        </div>
+
+        <div class="section-head"><div><small>ВОЗМОЖНОСТИ</small><h2>Быстрый доступ</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="profile"><span>♙</span><b>Профиль</b><small>Твой аккаунт</small></button>
+          <button class="quick-card" data-go="referrals"><span>♧</span><b>Пригласить</b><small>Зови друзей</small></button>
+          <button class="quick-card" data-go="history"><span>↗</span><b>Операции</b><small>История баланса</small></button>
+          <button class="quick-card" data-go="support"><span>✳</span><b>Поддержка</b><small>Задать вопрос</small></button>
+        </div>
+      </section>
+
+      <section id="profile" class="screen">
+        <div class="page-title"><small>ACCOUNT</small><h1>Профиль</h1><p>Информация о твоём игровом аккаунте.</p></div>
+        <article class="profile-card">
+          <div class="avatar" id="avatar">N</div>
+          <div><h2 id="profile-name">Игрок</h2><p id="profile-username">@player</p><span class="member-tag">УЧАСТНИК NEXUS</span></div>
+        </article>
+        <div class="section-head"><div><small>СТАТИСТИКА</small><h2>Твои показатели</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">◈</span><small>Баланс</small><b id="profile-balance">500</b><em>монет</em></article>
+          <article class="stat-card"><span class="stat-icon">♧</span><small>Рефералы</small><b id="profile-referrals">0</b><em>приглашено</em></article>
+        </div>
+        <div class="info-note">Игровые монеты — внутренняя демонстрационная единица приложения. Они не являются деньгами и не выводятся.</div>
+      </section>
+
+      <section id="catalog" class="screen">
+        <div class="page-title"><small>NEXUS MARKET</small><h1>Каталог</h1><p>Выбирай игровые услуги за внутренние монеты.</p></div>
+        <div class="balance-strip"><span>ТВОЙ БАЛАНС</span><b id="catalog-balance">500 ◈</b></div>
+        <div id="catalog-list" class="catalog-list"></div>
+      </section>
+
+      <section id="referrals" class="screen">
+        <div class="page-title"><small>INVITE & EARN</small><h1>Рефералы</h1><p>Приглашай друзей в NEXUS ARENA.</p></div>
+        <div class="referral-hero"><div class="referral-symbol">♧</div><small>ТВОЯ РЕФЕРАЛЬНАЯ ПРОГРАММА</small><h2>Вместе интереснее</h2><p>Приглашай друзей. За каждого нового участника тебе начисляется бонус.</p><div class="reward">+100 <span>◈</span><small>ЗА ПРИГЛАШЕНИЕ</small></div></div>
+        <div class="ref-link-card"><small>ТВОЯ ССЫЛКА</small><div class="link-row"><span id="ref-link">Ссылка появится после настройки бота</span><button id="copy-ref" class="copy-btn">КОПИРОВАТЬ</button></div></div>
+        <div class="info-note">Бонус начисляется один раз за нового пользователя, который впервые открыл приложение по твоей ссылке. Для работы реферальных ссылок настройте Mini App в BotFather.</div>
+      </section>
+
+      <section id="history" class="screen">
+        <div class="page-title"><small>ACTIVITY</small><h1>История</h1><p>Последние операции с игровым балансом.</p></div>
+        <div id="transactions" class="transactions"></div>
+      </section>
+
+      <section id="support" class="screen">
+        <div class="page-title"><small>WE ARE HERE</small><h1>Поддержка</h1><p>Опиши вопрос — команда получит обращение.</p></div>
+        <div class="support-card"><div class="support-icon">✳</div><h2>Чем помочь?</h2><p>Напиши сообщение. Не отправляй пароли, коды входа или платёжные данные.</p><textarea id="support-message" maxlength="1000" placeholder="Напиши свой вопрос..."></textarea><button id="send-support" class="primary-btn full">Отправить обращение <b>↗</b></button><div id="support-status" class="status-text"></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-go="catalog"><span>▦</span><small>Каталог</small></button>
+      <button class="nav-item" data-go="referrals"><span>♧</span><small>Друзья</small></button>
+      <button class="nav-item" data-go="profile"><span>♙</span><small>Профиль</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
