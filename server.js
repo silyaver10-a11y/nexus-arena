@@ -245,3 +245,60 @@ app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.h
 app.listen(PORT, () => {
   console.log(`NEXUS ARENA запущен: http://localhost:${PORT}`);
 });
+async function startTelegramBot() {
+  if (!BOT_TOKEN) {
+    console.log("Telegram-бот не запущен: отсутствует BOT_TOKEN");
+    return;
+  }
+
+  const api = `https://api.telegram.org/bot${BOT_TOKEN}`;
+  let offset = 0;
+
+  console.log("Telegram-бот NEXUS ARENA запущен");
+
+  while (true) {
+    try {
+      const response = await fetch(`${api}/getUpdates?offset=${offset}&timeout=25&allowed_updates=%5B%22message%22%5D`);
+      const data = await response.json();
+
+      if (!data.ok) {
+        console.error("Ошибка Telegram:", data.description);
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        continue;
+      }
+
+      for (const update of data.result) {
+        offset = update.update_id + 1;
+
+        const message = update.message;
+        if (!message || !message.text) continue;
+
+        if (message.text.trim().split(/\s+/)[0].split("@")[0] === "/start") {
+          await fetch(`${api}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: message.chat.id,
+              text: "Добро пожаловать в NEXUS ARENA! 🎮\n\nНажми кнопку ниже, чтобы открыть приложение.",
+              reply_markup: {
+                inline_keyboard: [[
+                  {
+                    text: "🚀 Открыть NEXUS ARENA",
+                    web_app: {
+                      url: "https://nexus-arena-2kuu.onrender.com"
+                    }
+                  }
+                ]]
+              }
+            })
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Ошибка работы бота:", error.message);
+      await new Promise(resolve => setTimeout(resolve, 5000));
+    }
+  }
+}
+
+startTelegramBot();
